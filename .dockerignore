@@ -1,0 +1,7 @@
+build
+subprojects/*.git/.git
+*.cfg
+*.sqlite3
+!sample.cfg
+cbot-*.tar.gz
+.cbot_history

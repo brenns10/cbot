@@ -1,16 +1,8 @@
 build
-GPATH
-GTAGS
-GRTAGS
-run.sh
-hash.txt
 subprojects/*
 !subprojects/*.wrap
-subprojects/localcache/*
-!subprojects/localcache/libircclient-patch-1.10.tar.gz
-.clangd
-run_local.sh
 *.cfg
 *.sqlite3
 !sample.cfg
 cbot-*.tar.gz
+.cbot_history
