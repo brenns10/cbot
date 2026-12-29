@@ -24,7 +24,7 @@ jobs:
           meson subprojects download
       - name: Build image
         run: |
-          podman build -t cbot
+          podman build . -t $IMAGE_NAME
       - name: Log in to registry
         run: echo "${{ secrets.GITHUB_TOKEN }}" | podman login ghcr.io -u ${{ github.actor }} --password-stdin
       - name: Push image
