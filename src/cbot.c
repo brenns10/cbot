@@ -24,7 +24,9 @@
 #include "cbot_private.h"
 
 struct cbot_backend_ops *all_ops[] = {
+#ifdef WITH_LIBIRCCLIENT
 	&irc_ops,
+#endif
 	&cli_ops,
 	&signald_ops,
 };

@@ -4,6 +4,7 @@
 
 #ifndef CBOT_IRC_H
 #define CBOT_IRC_H
+#ifdef WITH_LIBIRCCLIENT
 
 #include <sc-collections.h>
 #include <stdbool.h>
@@ -30,4 +31,5 @@ struct cbot_irc_backend {
 	char *password;
 };
 
+#endif
 #endif // CBOT_IRC_H

@@ -7,7 +7,6 @@ project(
 sources = [
   'src/cbot.c',
   'src/cbot_cli.c',
-  'src/cbot_irc.c',
   'src/db.c',
   'src/tok.c',
   'src/fmt.c',
@@ -25,14 +24,6 @@ sources = [
 inc = include_directories('inc')
 
 cc = meson.get_compiler('c')
-libircclient_dep = dependency(
-  'libircclient',
-  fallback: ['libircclient', 'libircclient_dep'],
-  # There are some compiler warnings, silence them
-  default_options: [
-    'warning_level=0',
-  ],
-)
 libsc_regex_dep = dependency(
   'libsc-regex',
   fallback: ['sc-regex', 'libsc_regex_dep'],
@@ -73,7 +64,6 @@ cbot_deps = [
     libsc_argparse_dep,
     libsc_lwt_dep,
     libnosj_dep,
-    libircclient_dep,
     dl_dep,
     sqlite_dep,
     config_dep,
@@ -88,6 +78,20 @@ elif get_option('with_libedit')
   cbot_deps += dependency('libedit')
   add_project_arguments(['-DWITH_LIBEDIT'], language : 'c')
 endif
+
+if get_option('with_libircclient')
+  cbot_deps += dependency(
+    'libircclient',
+    fallback: ['libircclient', 'libircclient_dep'],
+    # There are some compiler warnings, silence them
+    default_options: [
+        'warning_level=0',
+    ],
+  )
+  add_project_arguments(['-DWITH_LIBIRCCLIENT'], language : 'c')
+  sources += 'src/cbot_irc.c'
+endif
+
 add_project_arguments(
   [
     '-D_XOPEN_SOURCE=600',
