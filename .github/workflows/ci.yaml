@@ -10,14 +10,12 @@ jobs:
   build:
     runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v7
-
+      - name: Checkout
+        uses: actions/checkout@v7
       - name: Setup Environment
         run: |
           sudo apt update -y
-          sudo apt install -y python3-pip doxygen meson gcc libconfig-dev libsqlite3-dev libcurl4-openssl-dev libmicrohttpd-dev pre-commit clang-format
-          sudo pip install sphinx breathe myst_parser
-
+          sudo apt install -y python3-sphinx python3-breathe python3-myst-parser doxygen meson gcc libconfig-dev libsqlite3-dev libcurl4-openssl-dev libmicrohttpd-dev pre-commit clang-format
       - name: Build
         run: |
           meson setup build --werror
