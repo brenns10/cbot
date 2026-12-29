@@ -38,6 +38,8 @@ CBot.
   "vendored" version if your OS doesn't package it.
 - sqlite3: Used for maintaining state. It is required, but we can use a vendored
   version as necessary.
+- readline: Used to improve CLI. Needs to be explicitly enabled. Can swap with
+  libedit. Optional.
 - Several libraries from `sc-libs <https://sr.ht/~brenns10/sc-libs/>`_, these
   can all be setup by the build system, as they have no OS packaging.
 
@@ -46,10 +48,13 @@ Here are some commands to get setup for various distributions:
 .. code:: bash
 
    # Ubuntu
-   sudo apt install meson gcc libconfig-dev libcurl4-openssl-dev libsqlite3-dev libmicrohttpd-dev
+   sudo apt install meson gcc libconfig-dev libcurl4-openssl-dev libsqlite3-dev libmicrohttpd-dev libreadline-dev
 
    # Arch
-   sudo pacman -Sy meson gcc libconfig curl sqlite libmicrohttpd
+   sudo pacman -Sy meson gcc libconfig curl sqlite libmicrohttpd readline
+
+   # Fedora
+   sudo dnf install -y gcc libconfig-devel libcurl-devel libircclient-devel libmicrohttpd-devel readline-devel sqlite-devel meson ninja
 
 Building
 ^^^^^^^^
@@ -61,22 +66,31 @@ project:
 
 .. code:: bash
 
-    # creates a build directory named "build"
+    # creates a build directory
     meson setup build
-    # change to "build" and compile everything
+
+    # compile in one of the configured build directories
     ninja -C build
 
-During the ``meson build`` step, the build system will download any dependencies
+During the ``meson setup`` step, the build system will download any dependencies
 that it cannot find installed on your system, including all of the sc-libs
-dependencies.
+dependencies. In this step you can configure the build dependencies or options
+as necessary.
 
 During ``ninja -C build``, the actual program compilation happens. It should be
 snappy.
 
+For a production build, no special arguments are required. If doing development,
+consider adding args to your ``meson setup build`` command:
+
+- ``-Dbuildtype=debug`` - build with debuginfo
+- ``-Dwith_readline=yes`` - enable readline for CLI
+- ``-Dwith_readline=yes`` - enable libedit (alternative)
+
 Initial Run
 ^^^^^^^^^^^
 
-To test your built program, you can use ``sample.cfg``, which sets up some
+To test your built program, you can use ```sample.cfg``, which sets up some
 plugins in the CLI. Simply run:
 
 .. code:: bash
