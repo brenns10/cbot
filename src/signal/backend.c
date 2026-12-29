@@ -4,6 +4,7 @@
  */
 #include <errno.h>
 #include <fcntl.h>
+#include <netdb.h>
 #include <stdbool.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -35,7 +36,7 @@ static bool is_sock(const char *path)
 	return (st.st_mode & S_IFMT) == S_IFSOCK;
 }
 
-int cbot_signal_socket(struct cbot_signal_backend *sig, const char *path)
+static int signal_open_unix(struct cbot_signal_backend *sig, const char *path)
 {
 	struct sockaddr_un addr;
 	if (strlen(path) >= sizeof(addr.sun_path)) {
@@ -60,9 +61,107 @@ int cbot_signal_socket(struct cbot_signal_backend *sig, const char *path)
 
 	sig->fd = socket(AF_UNIX, SOCK_STREAM | SOCK_NONBLOCK, 0);
 	if (sig->fd < 0) {
-		perror("create socket");
+		CL_CRIT("cbot signal: failed to create unix socket: %s\n",
+		        strerror(errno));
 		return -1;
 	}
+	addr.sun_family = AF_UNIX;
+	strncpy(addr.sun_path, path, sizeof(addr.sun_path));
+	int rv = connect(sig->fd, (struct sockaddr *)&addr, sizeof(addr));
+	if (rv) {
+		CL_CRIT("cbot signal: failed to connect to unix socket: %s\n",
+		        strerror(errno));
+		fclose(sig->ws);
+		close(sig->fd);
+		return -1;
+	}
+	return 0;
+}
+
+static int signal_open_tcp(struct cbot_signal_backend *sig, const char *addr)
+{
+	char *buf = strdup(addr);
+	if (!addr) {
+		CL_CRIT("cbot signal: allocation error\n");
+		return -1;
+	}
+
+	char *colon = strrchr(buf, ':');
+	if (!colon) {
+		CL_CRIT("cbot signal: bad TCP address \"%s\" (expected "
+		        "colon)\n",
+		        addr);
+		free(buf);
+		return -1;
+	}
+	*colon = '\0';
+	const char *host = buf, *port = colon + 1;
+
+	struct addrinfo hints, *res;
+	memset(&hints, 0, sizeof(hints));
+	hints.ai_family = AF_INET;
+	hints.ai_socktype = SOCK_STREAM;
+	hints.ai_protocol = IPPROTO_TCP;
+	hints.ai_flags = AI_NUMERICSERV;
+	int rc = getaddrinfo(host, port, &hints, &res);
+	CL_WARN("getaddrinfo(\"%s\", \"%s\"), ...) == %d\n", host, port, rc);
+	free(buf);
+	if (rc != 0) {
+		CL_CRIT("cbot signal: could not lookup address: %s\n",
+		        gai_strerror(rc));
+		return -1;
+	}
+
+	struct addrinfo *rp = NULL;
+	for (rp = res; rp != NULL; rp = rp->ai_next) {
+		CL_WARN("cbot signal: trying one\n");
+		sig->fd =
+		        socket(rp->ai_family, rp->ai_socktype, rp->ai_protocol);
+		CL_WARN("cbot signal: ret %d\n", sig->fd);
+		if (sig->fd == -1) {
+			CL_WARN("cbot signal: failed to create socket, "
+			        "continuing to next result: %s\n",
+			        strerror(errno));
+			continue;
+		}
+		if (connect(sig->fd, rp->ai_addr, rp->ai_addrlen) != -1)
+			break; // Success!
+		CL_WARN("cbot signal: failed to connect socket, continuing to "
+		        "next result: %s\n",
+		        strerror(errno));
+		close(sig->fd);
+		sig->fd = 0;
+	}
+	freeaddrinfo(res);
+	if (!rp) {
+		CL_CRIT("cbot signal: could not connect to \"%s\"\n", addr);
+		return -1;
+	}
+	// We cannot set SOCK_NONBLOCK because that makes the connect()
+	// non-blocking... Do it after the connect.
+	int flags = fcntl(sig->fd, F_GETFL, 0);
+	if (fcntl(sig->fd, F_SETFL, flags & O_NONBLOCK) == -1) {
+		CL_CRIT("cbot signal: could not set socket non-blocking: %s\n",
+		        strerror(errno));
+		close(sig->fd);
+		sig->fd = 0;
+		return -1;
+	}
+	CL_WARN("cbot signal: connected to TCP socket %s - socket %d\n", addr,
+	        sig->fd);
+	return 0;
+}
+
+int cbot_signal_socket(struct cbot_signal_backend *sig, const char *addr)
+{
+	int rv;
+	if (strchr(addr, ':') != NULL) {
+		rv = signal_open_tcp(sig, addr);
+	} else {
+		rv = signal_open_unix(sig, addr);
+	}
+	if (rv == -1)
+		return -1;
 	sig->ws = fdopen(sig->fd, "w");
 	if (!sig->ws) {
 		perror("fdopen socket");
@@ -71,15 +170,6 @@ int cbot_signal_socket(struct cbot_signal_backend *sig, const char *path)
 	}
 	setvbuf(sig->ws, NULL, _IONBF, 0);
 
-	addr.sun_family = AF_UNIX;
-	strncpy(addr.sun_path, path, sizeof(addr.sun_path));
-	int rv = connect(sig->fd, (struct sockaddr *)&addr, sizeof(addr));
-	if (rv) {
-		perror("connect");
-		fclose(sig->ws);
-		close(sig->fd);
-		return -1;
-	}
 	return 0;
 }
 
@@ -109,7 +199,7 @@ static int cbot_signal_configure(struct cbot *bot, config_setting_t *group)
 
 	config_setting_lookup_string(group, "auth", &auth);
 
-	config_setting_lookup_string(group, "bridge", &bridge);
+	rv = config_setting_lookup_string(group, "bridge", &bridge);
 	if (rv == CONFIG_FALSE) {
 		CL_CRIT("cbot signal: key \"bridge\" wrong type or "
 		        "not found\n");
