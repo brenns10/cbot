@@ -92,7 +92,7 @@ int cbot_format2(struct sc_charbuf *cb, const char *fmt,
 				va_list args_copy;
 				va_copy(args_copy, args);
 				int args_consumed =
-				        op->formatter(cb, suffix, &args_copy);
+					op->formatter(cb, suffix, &args_copy);
 				va_end(args_copy);
 				if (args_consumed < 0) {
 					rv = args_consumed;

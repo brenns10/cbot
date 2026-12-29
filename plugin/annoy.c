@@ -100,8 +100,8 @@ static int load(struct cbot_plugin *plugin, config_setting_t *conf)
 static void help(struct cbot_plugin *plugin, struct sc_charbuf *cb)
 {
 	sc_cb_concat(
-	        cb,
-	        "- cbot be annoying: send annoying messages to a channel\n");
+		cb,
+		"- cbot be annoying: send annoying messages to a channel\n");
 	sc_cb_concat(cb, "- cbot stop it: stop sending annoying messages\n");
 }
 

@@ -25,10 +25,10 @@ const struct cbot_db_table tbl_birthday = {
 	.name = "birthday",
 	.version = 0,
 	.create = "CREATE TABLE birthday ("
-	          "  name TEXT NOT NULL,"
-	          "  month INT NOT NULL,"
-	          "  day INT NOT NULL"
-	          ");",
+		  "  name TEXT NOT NULL,"
+		  "  month INT NOT NULL,"
+		  "  day INT NOT NULL"
+		  ");",
 	.alters = tbl_birthday_alters,
 };
 

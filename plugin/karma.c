@@ -223,8 +223,8 @@ static int load(struct cbot_plugin *plugin, config_setting_t *conf)
 static void help(struct cbot_plugin *plugin, struct sc_charbuf *cb)
 {
 	sc_cb_concat(
-	        cb,
-	        "- WORD-- or WORD++: decrement or increment karma for WORD\n");
+		cb,
+		"- WORD-- or WORD++: decrement or increment karma for WORD\n");
 	sc_cb_concat(cb, "- cbot karma WORD: check karma of WORD\n");
 	sc_cb_concat(cb, "- cbot karma: check top karma words\n");
 	sc_cb_concat(cb, "- cbot forget me: forget your username\n");

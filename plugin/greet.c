@@ -30,8 +30,8 @@ static void register_hello(struct cbot_hello_priv *priv)
 	sc_cb_printf(&buf, "[Hh](ello|i|ey),? +%s!?",
 	             cbot_get_name(priv->plugin->bot));
 	priv->hello_hdlr =
-	        cbot_register(priv->plugin, CBOT_MESSAGE,
-	                      (cbot_handler_t)cbot_hello, NULL, buf.buf);
+		cbot_register(priv->plugin, CBOT_MESSAGE,
+		              (cbot_handler_t)cbot_hello, NULL, buf.buf);
 	sc_cb_destroy(&buf);
 }
 
@@ -45,7 +45,7 @@ static void cbot_bot_name_change(struct cbot_nick_event *event, void *user)
 static int load(struct cbot_plugin *plugin, config_setting_t *conf)
 {
 	struct cbot_hello_priv *priv =
-	        calloc(1, sizeof(struct cbot_hello_priv));
+		calloc(1, sizeof(struct cbot_hello_priv));
 	plugin->data = priv;
 	priv->plugin = plugin;
 	register_hello(priv);

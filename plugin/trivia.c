@@ -115,7 +115,7 @@ static void send_rsvp(struct cbot_plugin *plugin, void *arg)
 {
 	struct trivia_reactions *rxns = plugin->data;
 	struct trivia_reaction *arr =
-	        sc_arr(&rxns->reactions, struct trivia_reaction);
+		sc_arr(&rxns->reactions, struct trivia_reaction);
 	int attending = 0, maybe = 0, sad = 0;
 	struct sc_charbuf msg_attend, msg_sad;
 
@@ -266,7 +266,7 @@ int react(struct cbot_reaction_event *event, void *arg)
 {
 	struct trivia_reactions *rxns = (struct trivia_reactions *)arg;
 	struct trivia_reaction *arr =
-	        sc_arr(&rxns->reactions, struct trivia_reaction);
+		sc_arr(&rxns->reactions, struct trivia_reaction);
 
 	/* First, remove the existing reaction by sender */
 	for (size_t react = 0; react < rxns->reactions.len; react++) {
@@ -320,14 +320,14 @@ static void send_trivia_message(struct cbot_plugin *plugin, void *arg)
 	struct trivia_reactions *rxns = plugin->data;
 	sc_arr_init(&rxns->reactions, struct trivia_reaction, 1);
 	rxns->handle = cbot_sendr(
-	        plugin->bot, CHANNEL, &trivia_rxn_ops, rxns,
-	        "Hello everyone 👋 it's trivia day! Please RSVP by "
-	        "reacting to this message. Any reaction other than "
-	        "😥, 😢, 😭, 😔, 😩, or 🇫🇷 will be recorded as a yes."
-	        "You can also react with a number emoji (like 2️⃣) "
-	        "to indicate you're bringing a +N!  Our emoji "
-	        "(but not names) will be shared with Grace "
-	        "automatically. I will send the RSVP at 2pm!");
+		plugin->bot, CHANNEL, &trivia_rxn_ops, rxns,
+		"Hello everyone 👋 it's trivia day! Please RSVP by "
+		"reacting to this message. Any reaction other than "
+		"😥, 😢, 😭, 😔, 😩, or 🇫🇷 will be recorded as a yes."
+		"You can also react with a number emoji (like 2️⃣) "
+		"to indicate you're bringing a +N!  Our emoji "
+		"(but not names) will be shared with Grace "
+		"automatically. I will send the RSVP at 2pm!");
 	if (!rxns->handle) {
 		CL_CRIT("trivia: could not get reaction handle for initial "
 		        "message\n");
@@ -403,7 +403,7 @@ static void cancel_trivia(struct cbot_message_event *event, void *user)
 
 		/* Destroy all the recorded reactions */
 		struct trivia_reaction *arr =
-		        sc_arr(&rxns->reactions, struct trivia_reaction);
+			sc_arr(&rxns->reactions, struct trivia_reaction);
 		for (size_t react = 0; react < rxns->reactions.len; react++) {
 			sc_arr_destroy(&arr[react].users);
 			free(arr[react].emoji);
@@ -503,9 +503,9 @@ static void unload(struct cbot_plugin *plugin)
 static void help(struct cbot_plugin *plugin, struct sc_charbuf *cb)
 {
 	sc_cb_concat(
-	        cb,
-	        "- This plugin has no commands, it sends messages and handles\n"
-	        "  reactions to those messages.");
+		cb,
+		"- This plugin has no commands, it sends messages and handles\n"
+		"  reactions to those messages.");
 }
 struct cbot_plugin_ops ops = {
 	.description = "a plugin that collects RSVPs for trivia night",

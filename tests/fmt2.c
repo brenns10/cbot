@@ -40,7 +40,7 @@ static void test_time_formatter(void)
 {
 	int rv;
 	time_t test_time =
-	        1234567890; // Known timestamp: Fri Feb 13 23:31:30 2009 UTC
+		1234567890; // Known timestamp: Fri Feb 13 23:31:30 2009 UTC
 
 	rv = cbot_dfmt(&cb, "UTC: {timeg:%Y-%m-%d %H:%M:%S}", test_time);
 	TEST_ASSERT_EQUAL_INT(1, rv);
@@ -62,7 +62,7 @@ static void test_mixed_formatters(void)
 	               "alice", test_time, 12345);
 	TEST_ASSERT_EQUAL_INT(3, rv);
 	TEST_ASSERT_EQUAL_STRING(
-	        "User alice logged in at 23:31:30 with ID 12345", cb.buf);
+		"User alice logged in at 23:31:30 with ID 12345", cb.buf);
 }
 
 static void test_escaped_braces(void)
@@ -103,11 +103,11 @@ static void test_tm_formatter(void)
 {
 	int rv;
 	struct tm test_tm = { .tm_year = 109, // 2009
-		              .tm_mon = 1,    // February (0-based)
-		              .tm_mday = 13,
-		              .tm_hour = 23,
-		              .tm_min = 31,
-		              .tm_sec = 30 };
+	                      .tm_mon = 1,    // February (0-based)
+	                      .tm_mday = 13,
+	                      .tm_hour = 23,
+	                      .tm_min = 31,
+	                      .tm_sec = 30 };
 
 	rv = cbot_dfmt(&cb, "Date: {tm:%Y-%m-%d %H:%M:%S}", &test_tm);
 	TEST_ASSERT_EQUAL_INT(1, rv);

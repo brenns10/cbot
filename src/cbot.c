@@ -452,7 +452,7 @@ int cbot_load_config(struct cbot *bot, const char *conf_file)
 	                              (void (*)(void *))cbot_run_in_lwt, bot);
 
 	bot->callback_lwt =
-	        sc_lwt_create_task(bot->lwt_ctx, cbot_callback_thread, bot);
+		sc_lwt_create_task(bot->lwt_ctx, cbot_callback_thread, bot);
 
 	rv = cbot_curl_init(bot);
 	if (rv < 0)
@@ -630,7 +630,7 @@ static void cbot_dispatch_msg(struct cbot *bot, struct cbot_message_event event,
 			if (result != -1 && event.message[result] == '\0') {
 				event.indices = indices;
 				event.num_captures =
-				        sc_regex_num_captures(hdlr->regex);
+					sc_regex_num_captures(hdlr->regex);
 				copy = event;
 				copy.plugin = &hdlr->plugin->p;
 				hdlr->handler((struct cbot_event *)&copy,

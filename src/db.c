@@ -149,10 +149,10 @@ int create_schema_registry(struct cbot *bot)
 	int rv;
 	char *errmsg = NULL;
 	char *stmts = "CREATE TABLE IF NOT EXISTS cbot_schema_registry ( "
-	              " id INTEGER PRIMARY KEY ASC, "
-	              " name TEXT NOT NULL UNIQUE, "
-	              " version INTEGER NOT NULL "
-	              "); ";
+		      " id INTEGER PRIMARY KEY ASC, "
+		      " name TEXT NOT NULL UNIQUE, "
+		      " version INTEGER NOT NULL "
+		      "); ";
 	rv = sqlite3_exec(bot->privDb, stmts, NULL, NULL, &errmsg);
 	if (rv != SQLITE_OK) {
 		CL_CRIT("sqlite error creating tables: %s\n", errmsg);
@@ -264,11 +264,11 @@ struct cbot_db_table tbl_user = {
 	.name = "user",
 	.version = 0,
 	.create = "CREATE TABLE user ( "
-	          " id INTEGER PRIMARY KEY ASC, "
-	          " nick TEXT NOT NULL UNIQUE, "
-	          " realname TEXT, "
-	          " host TEXT "
-	          ");",
+		  " id INTEGER PRIMARY KEY ASC, "
+		  " nick TEXT NOT NULL UNIQUE, "
+		  " realname TEXT, "
+		  " host TEXT "
+		  ");",
 	.alters = tbl_user_alters,
 };
 
@@ -278,10 +278,10 @@ struct cbot_db_table tbl_channel = {
 	.name = "channel",
 	.version = 0,
 	.create = "CREATE TABLE channel ( "
-	          " id INTEGER PRIMARY KEY ASC, "
-	          " name TEXT NOT NULL UNIQUE, "
-	          " topic TEXT "
-	          ");",
+		  " id INTEGER PRIMARY KEY ASC, "
+		  " name TEXT NOT NULL UNIQUE, "
+		  " topic TEXT "
+		  ");",
 	.alters = tbl_channel_alters,
 };
 
@@ -291,10 +291,10 @@ const struct cbot_db_table tbl_membership = {
 	.name = "membership",
 	.version = 0,
 	.create = "CREATE TABLE membership ( "
-	          " user_id INT NOT NULL, "
-	          " channel_id INT NOT NULL, "
-	          " UNIQUE(user_id, channel_id) "
-	          ");",
+		  " user_id INT NOT NULL, "
+		  " channel_id INT NOT NULL, "
+		  " UNIQUE(user_id, channel_id) "
+		  ");",
 	.alters = tbl_membership_alters,
 };
 

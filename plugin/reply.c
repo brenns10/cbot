@@ -215,8 +215,8 @@ static void help(struct cbot_plugin *plugin, struct sc_charbuf *cb)
 	{
 		sc_cb_printf(cb, "- %s%s\n", r->regex,
 		             (r->kind == CBOT_ADDRESSED)
-		                     ? " (only when @mentioned)"
-		                     : "");
+				     ? " (only when @mentioned)"
+				     : "");
 	}
 }
 

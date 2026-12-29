@@ -17,11 +17,11 @@ const struct cbot_db_table tbl_knowledge = {
 	.name = "knowledge",
 	.version = 0,
 	.create = "CREATE TABLE knowledge ( "
-	          "  key TEXT NOT NULL UNIQUE, "
-	          "  value TEXT NOT NULL, "
-	          "  nick TEXT NOT NULL, "
-	          "  change_count INT NOT NULL "
-	          ");",
+		  "  key TEXT NOT NULL UNIQUE, "
+		  "  value TEXT NOT NULL, "
+		  "  nick TEXT NOT NULL, "
+		  "  change_count INT NOT NULL "
+		  ");",
 	.alters = tbl_knowledge_alters,
 };
 
@@ -48,10 +48,10 @@ static struct knowledge *knowledge_query_get(struct cbot *bot, char *key)
 	                        "WHERE key=$key;");
 	CBOTDB_BIND_ARG(text, key);
 	CBOTDB_SINGLE_STRUCT_RESULT(
-	        /* noformat */
-	        CBOTDB_OUTPUT(text, 0, key); CBOTDB_OUTPUT(text, 1, value);
-	        CBOTDB_OUTPUT(text, 2, nick);
-	        CBOTDB_OUTPUT(int, 3, change_count););
+		/* noformat */
+		CBOTDB_OUTPUT(text, 0, key); CBOTDB_OUTPUT(text, 1, value);
+		CBOTDB_OUTPUT(text, 2, nick);
+		CBOTDB_OUTPUT(int, 3, change_count););
 }
 
 static int knowledge_query_update(struct cbot *bot, char *key, char *value,
@@ -159,8 +159,8 @@ static int load(struct cbot_plugin *plugin, config_setting_t *conf)
 static void help(struct cbot_plugin *plugin, struct sc_charbuf *cb)
 {
 	sc_cb_concat(
-	        cb,
-	        "- cbot know that SOMETHING is DEFINITION: store knowledge\n");
+		cb,
+		"- cbot know that SOMETHING is DEFINITION: store knowledge\n");
 	sc_cb_concat(cb, "- cbot what is SOMETHING: return DEFINITION\n");
 	sc_cb_concat(cb, "- cbot who taugth you about SOMETHING: cbot is a "
 	                 "tattle tale!\n");

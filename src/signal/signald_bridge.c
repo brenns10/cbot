@@ -78,7 +78,7 @@ static uint64_t get_timestamp(struct jmsg *jm)
 static int signald_subscribe(struct cbot_signal_backend *sig)
 {
 	char fmt[] = "\n{\"id\":\"%lu\",\"version\":\"v1\","
-	             "\"type\":\"subscribe\",\"account\":\"%s\"}\n";
+		     "\"type\":\"subscribe\",\"account\":\"%s\"}\n";
 	fprintf(sig->ws, fmt, sig->id++, sig->sender);
 	return signald_result(sig, "subscribe");
 }

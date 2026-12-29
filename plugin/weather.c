@@ -107,11 +107,11 @@ static void help(struct cbot_plugin *plugin, struct sc_charbuf *cb)
 {
 	sc_cb_concat(cb, "- cbot weather: print weather in SF\n");
 	sc_cb_concat(
-	        cb,
-	        "- cbot weather LOCATION: weather in LOCATION (zip code?)\n");
+		cb,
+		"- cbot weather LOCATION: weather in LOCATION (zip code?)\n");
 	sc_cb_concat(
-	        cb,
-	        "- cbot sunrise/sunset [LOCATION]: give sunrise/sunset info\n");
+		cb,
+		"- cbot sunrise/sunset [LOCATION]: give sunrise/sunset info\n");
 }
 
 struct cbot_plugin_ops ops = {

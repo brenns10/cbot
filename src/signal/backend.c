@@ -116,7 +116,7 @@ static int signal_open_tcp(struct cbot_signal_backend *sig, const char *addr)
 	for (rp = res; rp != NULL; rp = rp->ai_next) {
 		CL_WARN("cbot signal: trying one\n");
 		sig->fd =
-		        socket(rp->ai_family, rp->ai_socktype, rp->ai_protocol);
+			socket(rp->ai_family, rp->ai_socktype, rp->ai_protocol);
 		CL_WARN("cbot signal: ret %d\n", sig->fd);
 		if (sig->fd == -1) {
 			CL_WARN("cbot signal: failed to create socket, "
@@ -306,7 +306,7 @@ bool signal_get_reaction_cb(struct cbot_signal_backend *sig, uint64_t ts,
 	struct sc_array *a = &sig->pending;
 	struct signal_reaction_cb *arr = sc_arr(a, struct signal_reaction_cb);
 	struct signal_reaction_cb *res =
-	        bsearch(&cb, arr, a->len, sizeof(*res), (void *)reaction_cmp);
+		bsearch(&cb, arr, a->len, sizeof(*res), (void *)reaction_cmp);
 	if (res) {
 		*out = *res;
 		return true;
@@ -322,7 +322,7 @@ static void unregister_reaction(const struct cbot *bot, uint64_t ts)
 	struct sc_array *a = &sig->pending;
 	struct signal_reaction_cb *arr = sc_arr(a, struct signal_reaction_cb);
 	struct signal_reaction_cb *res =
-	        bsearch(&cb, arr, a->len, sizeof(*res), (void *)reaction_cmp);
+		bsearch(&cb, arr, a->len, sizeof(*res), (void *)reaction_cmp);
 	if (res) {
 		size_t index = res - arr;
 		sc_arr_remove(a, struct signal_reaction_cb, index);

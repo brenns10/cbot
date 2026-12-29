@@ -56,7 +56,7 @@ static int hdlr(void *cls, struct MHD_Connection *connection, const char *url,
 {
 	static int aptr;
 	const char *notfound = "<html><body><h1>Not Found</h1>"
-	                       "<p>CBot ain't got that URL</p></body></html>";
+			       "<p>CBot ain't got that URL</p></body></html>";
 	int evt;
 	struct cbot *bot = (struct cbot *)cls;
 	struct cbot_handler *h = NULL;

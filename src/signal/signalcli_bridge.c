@@ -58,9 +58,9 @@ static char *format_mentions(const struct signal_mention *ms, size_t n)
 }
 
 const static char fmt_send[] =
-        ("{\"jsonrpc\":\"2.0\",\"method\":\"send\",\"id\":\"%lu\","
-         "\"params\":{\"message\":\"%s\",\"%s\":\"%s\",\"mentions\":[%s]}"
-         "}\n");
+	("{\"jsonrpc\":\"2.0\",\"method\":\"send\",\"id\":\"%lu\","
+	 "\"params\":{\"message\":\"%s\",\"%s\":\"%s\",\"mentions\":[%s]}"
+	 "}\n");
 
 static uint64_t signalcli_send(struct cbot_signal_backend *sig, const char *to,
                                const char *quoted,
@@ -96,10 +96,10 @@ static uint64_t signalcli_send_group(struct cbot_signal_backend *sig,
 }
 
 static const char fmt_nick[] =
-        ("{\"jsonrpc\":\"2.0\",\"method\":\"updateProfile\","
-         "\"id\":\"%lu\",\"params\":{\"name\":\"%s\","
-         "\"aboutEmoji\":\"🤖\",\"about\":\"I'm a bot! "
-         "https://github.com/brenns10/cbot\"}}\n");
+	("{\"jsonrpc\":\"2.0\",\"method\":\"updateProfile\","
+	 "\"id\":\"%lu\",\"params\":{\"name\":\"%s\","
+	 "\"aboutEmoji\":\"🤖\",\"about\":\"I'm a bot! "
+	 "https://github.com/brenns10/cbot\"}}\n");
 
 static void signalcli_nick(const struct cbot *bot, const char *newnick)
 {

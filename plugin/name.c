@@ -47,7 +47,7 @@ static void cbot_bot_name_change(struct cbot_nick_event *event, void *user)
 static int load(struct cbot_plugin *plugin, config_setting_t *conf)
 {
 	struct cbot_karma_priv *priv =
-	        calloc(1, sizeof(struct cbot_karma_priv));
+		calloc(1, sizeof(struct cbot_karma_priv));
 	priv->plugin = plugin;
 	plugin->data = priv;
 	register_name(priv);

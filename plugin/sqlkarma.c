@@ -18,9 +18,9 @@ const struct cbot_db_table tbl_karma = {
 	.name = "karma",
 	.version = 0,
 	.create = "CREATE TABLE karma ( "
-	          "  item TEXT NOT NULL UNIQUE, "
-	          "  karma INT NOT NULL "
-	          ");",
+		  "  item TEXT NOT NULL UNIQUE, "
+		  "  karma INT NOT NULL "
+		  ");",
 	.alters = tbl_karma_alters,
 };
 
@@ -185,8 +185,8 @@ static void help(struct cbot_plugin *plugin, struct sc_charbuf *cb)
 	                 "karma stored\n"
 	                 "will be tracked even if CBot restarts!\n");
 	sc_cb_concat(
-	        cb,
-	        "- WORD-- or WORD++: decrement or increment karma for WORD\n");
+		cb,
+		"- WORD-- or WORD++: decrement or increment karma for WORD\n");
 	sc_cb_concat(cb, "- cbot karma WORD: check karma of WORD\n");
 	sc_cb_concat(cb, "- cbot karma: check top karma words\n");
 	sc_cb_concat(cb, "- cbot forget me: forget your username\n");

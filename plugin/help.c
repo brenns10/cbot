@@ -28,17 +28,17 @@ static void http_get(struct cbot_http_event *event, void *user)
 	cbot_http_plainresp_start(&cb, "CBot Help");
 
 	sc_cb_concat(
-	        &cb,
-	        "CBot Plugin Help\n"
-	        "================\n"
-	        "\n"
-	        "Welcome to the web-based help for CBot. Here you may find\n"
-	        "a list of all the enabled plugins, with a bit of help about\n"
-	        "them. If you want to see full details about how each plugin\n"
-	        "works and other documentation info, please refer to the \n"
-	        "full documentation <a "
-	        "href=\"http://brenns10.github.io/cbot/\">here</a>.\n"
-	        "\n");
+		&cb,
+		"CBot Plugin Help\n"
+		"================\n"
+		"\n"
+		"Welcome to the web-based help for CBot. Here you may find\n"
+		"a list of all the enabled plugins, with a bit of help about\n"
+		"them. If you want to see full details about how each plugin\n"
+		"works and other documentation info, please refer to the \n"
+		"full documentation <a "
+		"href=\"http://brenns10.github.io/cbot/\">here</a>.\n"
+		"\n");
 
 	sc_list_for_each_entry(plug, &event->bot->plugins, list,
 	                       struct cbot_plugpriv)

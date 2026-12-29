@@ -23,11 +23,11 @@ int MIN = 0;
 
 // Chase Center Calendar (Warriors, Valkyries, and other events)
 const char *CHASE_CENTER_ICAL =
-        "https://www.chasecentercalendar.com/chasecenter.ics";
+	"https://www.chasecentercalendar.com/chasecenter.ics";
 
 // Oracle Park Calendar (Giants and other events)
 const char *ORACLE_PARK_ICAL =
-        "https://www.chasecentercalendar.com/oraclepark.ics";
+	"https://www.chasecentercalendar.com/oraclepark.ics";
 
 // Parse iCal time format (YYYYMMDDTHHMMSSZ) to local time
 static time_t parse_ical_time(const char *ical_time)
@@ -226,7 +226,7 @@ static void callback(struct cbot_plugin *plugin, void *arg)
 	a->end = mktime(&tm);
 	sc_lwt_create_task(cbot_get_lwt_ctx(plugin->bot), run_thread, a);
 	plugin->data =
-	        cbot_schedule_callback(plugin, &callback, NULL, next_run());
+		cbot_schedule_callback(plugin, &callback, NULL, next_run());
 }
 
 static void handler(struct cbot_message_event *evt, void *user)
@@ -284,13 +284,13 @@ static void unload(struct cbot_plugin *plugin)
 static void help(struct cbot_plugin *plugin, struct sc_charbuf *cb)
 {
 	sc_cb_concat(
-	        cb,
-	        "- This plugin checks for evening events (5-10 PM) at Chase "
-	        "Center & Oracle Park\n"
-	        "  Try 'cbot events today' or 'cbot events' for today.\n"
-	        "  Try 'cbot events tomorrow' or 'cbot events YYYY-MM-DD' for "
-	        "a specific day.\n"
-	        "  'cbot games' also works for backward compatibility.");
+		cb,
+		"- This plugin checks for evening events (5-10 PM) at Chase "
+		"Center & Oracle Park\n"
+		"  Try 'cbot events today' or 'cbot events' for today.\n"
+		"  Try 'cbot events tomorrow' or 'cbot events YYYY-MM-DD' for "
+		"a specific day.\n"
+		"  'cbot games' also works for backward compatibility.");
 }
 
 struct cbot_plugin_ops ops = {
