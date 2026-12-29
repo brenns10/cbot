@@ -8,21 +8,20 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - name: Setup Environment
         run: |
           sudo apt update -y
-          sudo apt install -y python3-pip doxygen meson gcc libconfig-dev libsqlite3-dev libcurl4-openssl-dev libmicrohttpd-dev pre-commit clang-tidy clang-format
+          sudo apt install -y python3-pip doxygen meson gcc libconfig-dev libsqlite3-dev libcurl4-openssl-dev libmicrohttpd-dev pre-commit clang-format
           sudo pip install sphinx breathe myst_parser
-          sudo ln -s clang-include-cleaner-18 /usr/bin/clang-include-cleaner
 
       - name: Build
         run: |
           meson setup build --werror
-          ninja -C build
+          ninja -C build -j $(nproc)
 
       - name: Lint
         run: |

@@ -1,0 +1,39 @@
+name: Build & Publish Container
+on:
+  push:
+    tags: ['v*']
+    branches: ['master']
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ${{ github.repository }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+      - name: Install & fetch dependencies
+        run: |
+          sudo apt update -y
+          sudo apt install -y git meson
+          meson subprojects download
+      - name: Build image
+        run: |
+          podman build -t cbot
+      - name: Log in to registry
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | podman login ghcr.io -u ${{ github.actor }} --password-stdin
+      - name: Push image
+        run: |
+          IMAGE_ID=$REGISTRY/$IMAGE_NAME
+          VERSION=$(echo "${{ github.ref }}" | sed -e 's,.*/\(.*\),\1,')
+          [[ "${{ github.ref }}" == "refs/tags/"* ]] && VERSION=$(echo $VERSION | sed -e 's/^v//')
+          [ "$VERSION" == "main" ] && VERSION=latest
+          echo IMAGE_ID=$IMAGE_ID
+          echo VERSION=$VERSION
+          podman tag $IMAGE_NAME $IMAGE_ID:$VERSION
+          podman push $IMAGE_ID:$VERSION
