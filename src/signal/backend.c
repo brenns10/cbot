@@ -104,7 +104,7 @@ static int signal_open_tcp(struct cbot_signal_backend *sig, const char *addr)
 	hints.ai_protocol = IPPROTO_TCP;
 	hints.ai_flags = AI_NUMERICSERV;
 	int rc = getaddrinfo(host, port, &hints, &res);
-	CL_WARN("getaddrinfo(\"%s\", \"%s\"), ...) == %d\n", host, port, rc);
+	CL_DEBUG("getaddrinfo(\"%s\", \"%s\"), ...) == %d\n", host, port, rc);
 	free(buf);
 	if (rc != 0) {
 		CL_CRIT("cbot signal: could not lookup address: %s\n",
@@ -114,10 +114,10 @@ static int signal_open_tcp(struct cbot_signal_backend *sig, const char *addr)
 
 	struct addrinfo *rp = NULL;
 	for (rp = res; rp != NULL; rp = rp->ai_next) {
-		CL_WARN("cbot signal: trying one\n");
+		CL_DEBUG("cbot signal: trying an address match\n");
 		sig->fd =
 			socket(rp->ai_family, rp->ai_socktype, rp->ai_protocol);
-		CL_WARN("cbot signal: ret %d\n", sig->fd);
+		CL_DEBUG("cbot signal: ret %d\n", sig->fd);
 		if (sig->fd == -1) {
 			CL_WARN("cbot signal: failed to create socket, "
 			        "continuing to next result: %s\n",
@@ -126,9 +126,9 @@ static int signal_open_tcp(struct cbot_signal_backend *sig, const char *addr)
 		}
 		if (connect(sig->fd, rp->ai_addr, rp->ai_addrlen) != -1)
 			break; // Success!
-		CL_WARN("cbot signal: failed to connect socket, continuing to "
-		        "next result: %s\n",
-		        strerror(errno));
+		CL_DEBUG("cbot signal: failed to connect socket, continuing to "
+		         "next result: %s\n",
+		         strerror(errno));
 		close(sig->fd);
 		sig->fd = 0;
 	}
@@ -147,8 +147,8 @@ static int signal_open_tcp(struct cbot_signal_backend *sig, const char *addr)
 		sig->fd = 0;
 		return -1;
 	}
-	CL_WARN("cbot signal: connected to TCP socket %s - socket %d\n", addr,
-	        sig->fd);
+	CL_DEBUG("cbot signal: connected to TCP socket %s - FD %d\n", addr,
+	         sig->fd);
 	return 0;
 }
 
