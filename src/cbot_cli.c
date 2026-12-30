@@ -108,6 +108,7 @@ static void cbot_cli_unregister_reaction(const struct cbot *bot,
 
 struct cli_backend {
 	char *name;
+	char *channel;
 };
 
 static void cbot_cli_cmd_nick(struct cbot *bot, int argc, char **argv)
@@ -181,6 +182,24 @@ static void cbot_cli_cmd_react(struct cbot *bot, int argc, char **argv)
 	fprintf(stderr, "Failed to react to message with id %luu\n", id);
 }
 
+static void cbot_cli_cmd_channel(struct cbot *bot, int argc, char **argv)
+{
+	struct cli_backend *b = bot->backend;
+	if (argc != 2) {
+		fprintf(stderr, "usage: /channel NAME\n");
+		return;
+	}
+
+	char *newname = strdup(argv[1]);
+	if (!newname) {
+		fprintf(stderr, "error: allocation failed\n");
+		return;
+	}
+	free(b->channel);
+	b->channel = newname;
+	fprintf(stderr, "New channel name: %s\n", newname);
+}
+
 static void cbot_cli_cmd_help(struct cbot *bot, int argc, char **argv);
 
 struct cbot_cli_cmd {
@@ -198,6 +217,8 @@ const struct cbot_cli_cmd cmds[] = {
 	    "list members in a cbot channel"),
 	CMD("/react", cbot_cli_cmd_react, "react to an eligible message"),
 	CMD("/nick", cbot_cli_cmd_nick, "change the current username"),
+	CMD("/channel", cbot_cli_cmd_channel,
+	    "change the current channel name"),
 	CMD("/help", cbot_cli_cmd_help, "list all commands"),
 };
 
@@ -388,6 +409,7 @@ static void cbot_cli_run(struct cbot *bot)
 
 	struct cli_backend b = { 0 };
 	b.name = strdup("shell");
+	b.channel = strdup("#stdin");
 	bot->backend = &b;
 
 	cli_history_init();
@@ -402,11 +424,12 @@ static void cbot_cli_run(struct cbot *bot)
 			free(line);
 			continue;
 		}
-		cbot_handle_message(bot, "stdin", b.name, line, false, false);
+		cbot_handle_message(bot, b.channel, b.name, line, false, false);
 		free(line);
 	}
 	cli_history_deinit();
 	free(b.name);
+	free(b.channel);
 }
 
 static int cbot_cli_is_authorized(const struct cbot *bot, const char *user,
