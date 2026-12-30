@@ -6,6 +6,13 @@ Be sure version number is updated in deploy/alpine/APKBUILD.
 Unreleased
 ----------
 
+0.18.0 (2026-12-29)
+-------------------
+
+- Support signal-cli connection over TCP socket
+- Make libircclient an optional dependency
+- Simplify container build & deployment
+
 0.17.0--0.17.2 (2026-06-24)
 ---------------------------
 
