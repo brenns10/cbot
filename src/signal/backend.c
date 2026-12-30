@@ -140,7 +140,7 @@ static int signal_open_tcp(struct cbot_signal_backend *sig, const char *addr)
 	// We cannot set SOCK_NONBLOCK because that makes the connect()
 	// non-blocking... Do it after the connect.
 	int flags = fcntl(sig->fd, F_GETFL, 0);
-	if (fcntl(sig->fd, F_SETFL, flags & O_NONBLOCK) == -1) {
+	if (fcntl(sig->fd, F_SETFL, flags | O_NONBLOCK) == -1) {
 		CL_CRIT("cbot signal: could not set socket non-blocking: %s\n",
 		        strerror(errno));
 		close(sig->fd);
